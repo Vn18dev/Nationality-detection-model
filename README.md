@@ -1,80 +1,74 @@
 
-# Nationality Detection & Attribute Prediction Model 🌍
 
-## 📌 Project Overview
+# Nationality and Emotion Detector 🌍
+ 
+A **Machine Learning-based Computer Vision Application** built using Python, TensorFlow, OpenCV, and Streamlit. The application accepts a facial image, detects the largest visible face, and generates predictions for broad group classification, facial emotion, and additional attributes based on predefined conditional rules.
 
-The **Nationality Detection & Attribute Prediction Model** is a machine learning-based computer vision application designed to analyze uploaded images and generate predictions based on predefined classification categories.
+The application provides an interactive Graphical User Interface (GUI) with an uploaded image preview, detected face visualization, and a dedicated prediction results section.
 
-The application provides a Graphical User Interface (GUI) where users can upload an image, preview it, and view prediction results.
+> **⚠️ Important Limitation:** A person's nationality, race, or ethnicity cannot be reliably determined from facial appearance. The group classification model is trained using race-labelled images and maps those labels to broad group categories as an experimental proxy. Its predictions are unreliable estimates and must never be treated as facts or used to make decisions about individuals.
 
-The system combines multiple computer vision modules, including nationality classification (experimental), emotion recognition, age estimation, and dress colour detection.
+---
 
-**Note:** Nationality cannot be reliably determined from facial appearance. Nationality classification should use appropriate labelled information and must not be treated as a verified fact about an individual.
+## ✨ Features
 
-## 🎯 Objectives
+- **Image Upload:** Upload facial images in JPG, JPEG, and PNG formats.
+- **Face Detection:** Detects the largest visible face using OpenCV's Haar Cascade classifier.
+- **Emotion Recognition:** Predicts one of seven emotion classes and displays model confidence.
+- **Group Classification:** Generates an experimental broad-group classification using a race-labelled training dataset.
+- **Age Estimation:** Predicts an approximate age range for applicable categories.
+- **Dress Colour Detection:** Estimates the dominant clothing colour from the image region below the detected face.
+- **Image Preview:** Displays the original uploaded image.
+- **Face Detection Preview:** Displays the uploaded image with the detected face outlined.
+- **Conditional Predictions:** Displays additional attributes according to the predicted group category.
+- **In-Memory Processing:** Processes uploaded images in memory without saving them to disk.
 
-- Develop a machine learning-based image classification system.
-- Provide an interactive GUI for uploading and previewing images.
-- Implement emotion recognition from facial images.
-- Estimate the age of individuals.
-- Detect the dominant colour of clothing.
-- Display prediction results in a structured output section.
-- Implement conditional prediction logic based on predefined categories.
+---
 
-## ⚙️ Functional Requirements
+## 🎯 Prediction Categories and Output
 
-The application follows the following conditional prediction requirements:
+The application follows predefined conditional prediction rules to determine which attributes should be displayed.
 
-| Nationality Category | Required Predictions |
+| Predicted Group | Prediction Results |
 |---|---|
-| 🇮🇳 Indian | Nationality, Age, Emotion, Dress Colour |
-| 🇺🇸 United States | Nationality, Age, Emotion |
-| 🌍 African | Nationality, Emotion, Dress Colour |
-| 🌐 Other Nationalities | Nationality, Emotion |
+| 🇮🇳 Indian | Group, Emotion, Age Range, Dress Colour |
+| 🇺🇸 United States | Group, Emotion, Age Range |
+| 🌍 African | Group, Emotion, Dress Colour |
+| 🌐 Other | Group, Emotion |
 
-### Conditional Prediction Logic
+### 🧠 Emotion Detection
 
-1. The user uploads an image through the GUI.
-2. The application displays an image preview.
-3. The image is processed by the computer vision pipeline.
-4. The nationality category is obtained using appropriate labelled information.
-5. Based on the selected category, the application activates the corresponding prediction modules.
-6. The final prediction results are displayed in the output section.
+The emotion recognition model supports seven emotion categories:
 
-**Important:** African represents a geographic grouping rather than a single nationality. Nationality labels should be based on valid ground-truth information, not facial appearance.
-
-## 🧠 Machine Learning Modules
-
-The project consists of the following independent modules:
-
-| Module | Function |
+| Class | Description |
 |---|---|
-| Nationality Classification | Experimental nationality classification using appropriately labelled information |
-| Emotion Detection | Identifies facial expression categories |
-| Age Estimation | Estimates the apparent age or age range |
-| Dress Colour Detection | Identifies the dominant colour of clothing |
+| Angry | Angry facial expression |
+| Disgust | Disgusted facial expression |
+| Fear | Fearful facial expression |
+| Happy | Happy facial expression |
+| Neutral | Neutral facial expression |
+| Sad | Sad facial expression |
+| Surprise | Surprised facial expression |
 
-### Emotion Categories
+The model also displays its prediction confidence score.
 
-The emotion recognition module may support:
+### 🎂 Age Estimation
 
-- Happy
-- Sad
-- Angry
-- Neutral
-- Surprise
-- Fear
-- Disgust
+The age estimation model classifies individuals into five predefined age ranges:
 
-### Age Estimation
+- `0-2`
+- `3-9`
+- `10-19`
+- `20-39`
+- `40+`
 
-The age estimation module predicts an approximate age or age range from the uploaded image.
+The output represents an approximate age category, not an exact age.
 
-### Dress Colour Detection
+### 👕 Dress Colour Detection
 
-The clothing colour detection module identifies the dominant visible colour of the person's clothing.
+The dress colour detection module estimates the dominant clothing colour using the image region below the detected face.
 
-Possible outputs include:
+The supported colour categories include common colour names such as:
 
 - Black
 - White
@@ -85,78 +79,160 @@ Possible outputs include:
 - Grey
 - Other
 
-## 🖥️ Graphical User Interface (GUI)
+---
 
-The application should provide the following features:
-
-### 1. Image Upload
-- Upload images from the local system.
-- Support JPG, JPEG and PNG formats.
-
-### 2. Image Preview
-- Display the uploaded image before processing.
-- Provide a clear preview of the selected image.
-
-### 3. Prediction Button
-- Start the image analysis process.
-- Execute the required prediction modules.
-
-### 4. Output Section
-- Display classification and prediction results.
-- Show only the applicable attributes.
-- Present results in a clean and readable format.
-
-## 🛠️ Technologies & Libraries
+## 🛠️ Technologies and Libraries
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
-| TensorFlow / PyTorch | Machine learning and deep learning |
-| OpenCV | Image processing |
-| NumPy | Numerical computations |
-| Pandas | Dataset management |
-| Streamlit / Tkinter | GUI development |
-| Matplotlib | Data visualization |
-| Scikit-learn | Model evaluation and preprocessing |
+| TensorFlow | Deep learning model development and inference |
+| Keras | Neural network implementation |
+| MobileNetV2 | Lightweight CNN architecture |
+| OpenCV | Image processing and face detection |
+| Streamlit | Interactive GUI development |
+| NumPy | Numerical operations and image manipulation |
+| Pandas | Dataset handling and preprocessing |
+| Pillow (PIL) | Image loading and processing |
+| Pytest | Unit testing and validation |
 
-*The final technology stack may vary depending on implementation.*
+---
 
-## 📂 Project Structure
+## 🧠 Model Architecture
+
+The application uses independently trained MobileNetV2-based deep learning models for different prediction tasks.
+
+### Model Components
+
+| Model | Architecture | Task |
+|---|---|---|
+| Emotion Model | MobileNetV2 | Seven-class emotion classification |
+| Age Model | MobileNetV2 | Five-class age-range classification |
+| Group Model | MobileNetV2 | Experimental broad-group classification |
+
+### Model Specifications
+
+- Input Image Size: `128 × 128` pixels
+- Model Architecture: MobileNetV2
+- Framework: TensorFlow / Keras
+- Face Detection: OpenCV Haar Cascade
+- Inference: Local model execution
+- Model Storage: HDF5 (`.h5`) format
+
+The application loads pre-trained model files from the local `models/` directory. Model training is not required to run the application.
+
+---
+
+## 📂 Repository Structure
 
 ```text
-Nationality-Detection-Model/
+Nationality detection model/
 │
-├── datasets/
-│   ├── nationality/
-│   ├── emotion/
-│   ├── age/
-│   └── dress_colour/
+├── app.py
+├── config.py
+├── pipeline.py
+├── requirements.txt
+├── README.md
 │
 ├── models/
-│   ├── nationality_model/
-│   ├── emotion_model/
-│   ├── age_model/
-│   └── dress_colour_model/
+│   ├── age_mobilenetv2.h5
+│   ├── emotion_mobilenetv2.h5
+│   └── group_mobilenetv2.h5
 │
-├── src/
-│   ├── nationality_detection.py
-│   ├── emotion_detection.py
-│   ├── age_estimation.py
-│   ├── dress_colour_detection.py
-│   └── image_processing.py
+├── training/
+│   ├── train_age.py
+│   ├── train_emotion.py
+│   └── train_group.py
 │
-├── gui/
-│   └── app.py
-│
-├── utils/
-│   └── preprocessing.py
-│
-├── requirements.txt
-├── main.py
-└── README.md
+└── tests/
+    ├── test_routing.py
+    └── evaluate.py
 ```
 
-## 🚀 Installation & Setup
+### File Description
+
+| File / Directory | Description |
+|---|---|
+| `app.py` | Streamlit GUI and user interface |
+| `config.py` | Model paths, class labels, routing rules, and notices |
+| `pipeline.py` | Face detection and model inference pipeline |
+| `requirements.txt` | Required Python dependencies |
+| `models/` | Contains trained deep learning models |
+| `training/` | Contains model training scripts |
+| `tests/` | Contains routing tests and evaluation scripts |
+
+---
+
+## 📊 Datasets Used
+
+The project uses different datasets for training individual prediction models.
+
+### 1. FER2013 – Emotion Detection
+
+**Purpose:** Training the facial emotion recognition model.
+
+Supported classes:
+
+- Angry
+- Disgust
+- Fear
+- Happy
+- Neutral
+- Sad
+- Surprise
+
+The FER2013 dataset provides labelled facial expression images for training and evaluating the emotion classification model.
+
+### 2. UTKFace – Age Estimation
+
+**Purpose:** Training the age estimation model.
+
+The dataset contains facial images with associated age annotations. These ages are grouped into five predefined categories:
+
+- `0-2`
+- `3-9`
+- `10-19`
+- `20-39`
+- `40+`
+
+### 3. Race-Labelled Image Dataset – Group Classification
+
+**Purpose:** Training the experimental broad-group classification model.
+
+The training script expects a CSV dataset containing the following columns:
+
+| Column | Description |
+|---|---|
+| `file` | Image file path or filename |
+| `race` | Corresponding race label |
+
+The training script applies the following label mapping:
+
+| Original Dataset Label | Predicted Group |
+|---|---|
+| Indian | Indian |
+| Black | African |
+| White | United States |
+| Latino_Hispanic | United States |
+| East Asian | Other |
+| Southeast Asian | Other |
+| Middle Eastern | Other |
+
+**Note:** These mappings are experimental dataset-label transformations, not valid demographic or nationality equivalences. In particular, race labels cannot establish citizenship or nationality.
+
+The original training datasets are not included in this repository.
+
+---
+
+## 🚀 Installation and Setup
+
+Follow the instructions below to run the application locally.
+
+### Prerequisites
+
+- Python 3.10 or a compatible version supported by the pinned dependencies.
+- Git installed on your system.
+- Required trained model files available in the `models/` directory.
 
 ### Step 1: Clone the Repository
 
@@ -167,83 +243,239 @@ git clone <YOUR_REPOSITORY_URL>
 ### Step 2: Navigate to the Project Directory
 
 ```bash
-cd Nationality-Detection-Model
+cd "Nationality detection model"
 ```
 
 ### Step 3: Create a Virtual Environment
 
 ```bash
-python -m venv venv
+python -m venv .venv
 ```
 
 ### Step 4: Activate the Virtual Environment
 
-**Windows:**
+**Windows PowerShell:**
 
-```bash
-venv\Scripts\activate
+```powershell
+.\.venv\Scripts\Activate.ps1
 ```
 
-**Linux / macOS:**
+**macOS / Linux:**
 
 ```bash
-source venv/bin/activate
+source .venv/bin/activate
 ```
 
 ### Step 5: Install Dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### Step 6: Run the Application
+### Step 6: Run the Streamlit Application
 
 ```bash
-python main.py
+streamlit run app.py
 ```
 
-*Note: The above commands assume that the corresponding source files and dependencies have been implemented.*
+### Step 7: Access the Application
 
-## 📊 Expected Output
+After executing the command, Streamlit will display a local URL in the terminal.
 
-The application should display prediction results according to the applicable category.
+Open the URL in your web browser.
 
-**Example Output (Illustrative):**
+Upload an image and select **Analyse** to generate predictions.
+
+> **Note:** The application displays an error if no face is detected or a required model file is unavailable.
+
+---
+
+## 🔄 Application Workflow
+
+The application follows the workflow below:
 
 ```text
-====================================
-       PREDICTION RESULTS
-====================================
-
-Nationality Category : Indian
-Age Estimate         : 22-25 years
-Detected Emotion     : Happy
-Dress Colour         : Blue
-
-====================================
+             START
+               |
+               v
+       Upload Facial Image
+               |
+               v
+        Display Image Preview
+               |
+               v
+        OpenCV Face Detection
+               |
+               v
+       Detect Largest Face
+               |
+               v
+       Extract Face Region
+               |
+               v
+       Load Prediction Models
+               |
+               v
+      Predict Broad Group
+               |
+               v
+       Predict Emotion
+               |
+               v
+      Conditional Processing
+               |
+       +-------+--------+
+       |       |        |
+       v       v        v
+     Indian   USA     African
+       |       |        |
+       v       v        v
+      Age     Age    Dress Colour
+    + Colour          Detection
+       |       |        |
+       +-------+--------+
+               |
+               v
+       Display Predictions
+               |
+               v
+              END
 ```
 
-For other categories, only the applicable prediction fields should be displayed.
+For the `Other` category, only group and emotion predictions are displayed.
 
-## ⚠️ Limitations & Ethical Considerations
+---
 
-- Nationality cannot be reliably determined from facial appearance.
-- Emotion recognition is probabilistic and does not establish a person's actual emotional state.
-- Age estimation may produce inaccurate results.
-- Clothing colour detection can be affected by lighting, shadows and image quality.
-- Training datasets should be appropriately licensed, consent-based and representative.
-- Predictions should not be used for profiling, discrimination, identity verification or consequential decisions.
-- The application should communicate uncertainty and prediction confidence wherever possible.
+## 🏋️ Model Training
+
+The repository contains separate training scripts for each model.
+
+Training datasets must be downloaded and prepared separately before executing the training scripts.
+
+### 1. Train Emotion Detection Model
+
+Uses FER2013 dataset.
+
+```bash
+python training/train_emotion.py --epochs 3 --subset 2000
+```
+
+### 2. Train Age Estimation Model
+
+Uses UTKFace dataset.
+
+```bash
+python training/train_age.py --epochs 3 --subset 500
+```
+
+### 3. Train Group Classification Model
+
+Uses a race-labelled image dataset.
+
+```bash
+python training/train_group.py --epochs 3 --subset 5000 --data-dir path/to/data --train-csv train.csv --val-csv validation.csv
+```
+
+### Training Notes
+
+- Training scripts save their generated models inside the `models/` directory.
+- Existing model files are replaced when the corresponding training script saves a new model.
+- The group training directory should contain the required image files and CSV annotations.
+- Images are processed using the expected model input dimensions of `128 × 128` pixels.
+
+For additional training options, execute:
+
+```bash
+python training/train_emotion.py --help
+python training/train_age.py --help
+python training/train_group.py --help
+```
+
+---
+
+## 🧪 Testing and Evaluation
+
+The project includes testing scripts to verify prediction routing and evaluate model performance.
+
+### 1. Routing Tests
+
+The routing tests verify whether the correct prediction attributes are displayed for each group category.
+
+Execute:
+
+```bash
+python -m pytest tests/test_routing.py
+```
+
+### 2. Sample Model Evaluation
+
+The evaluation script performs sample emotion and age model evaluation using FER2013 and UTKFace datasets, provided they are available under the `datasets/` directory.
+
+Execute:
+
+```bash
+python tests/evaluate.py
+```
+
+**Note:** Evaluation results are based on small samples and should not be considered reliable benchmarks of model performance.
+
+---
+
+## 🔒 Privacy and Responsible Use
+
+- Uploaded images are processed in memory.
+- The application does not save uploaded images to disk.
+- Model predictions may be inaccurate due to lighting, image quality, facial pose, occlusion, and dataset limitations.
+- Emotion predictions represent facial expression classifications, not verified emotional states.
+- Age predictions are approximate estimates.
+- Group classification is an experimental proxy based on race-labelled training data and cannot establish nationality.
+- Do not use model predictions for profiling, discrimination, identity verification, employment, healthcare, or other consequential decisions.
+
+---
+
+## ⚠️ Limitations
+
+- Face detection may fail when images have poor lighting, unusual angles, or partial facial occlusion.
+- The Haar Cascade detector may produce false positives or miss faces.
+- Emotion classification may not generalize across different individuals and environments.
+- Age estimation may produce incorrect age ranges.
+- Clothing colour estimation is affected by lighting, shadows, and background pixels.
+- Group classification is limited by the training dataset and its label definitions.
+- Only the largest detected face is processed by the application.
+
+---
 
 ## 🔮 Future Improvements
 
-- Improve prediction accuracy using better model architectures.
-- Implement real-time image processing.
+- Implement more robust face detection architectures.
+- Improve emotion classification accuracy through dataset augmentation.
+- Explore improved age estimation architectures.
+- Implement more accurate clothing segmentation before colour detection.
 - Add support for multiple face detection.
-- Improve GUI design and responsiveness.
-- Integrate confidence scores and prediction visualizations.
-- Optimize model inference speed.
-- Add video-based analysis capabilities.
+- Introduce real-time webcam-based analysis.
+- Improve GUI responsiveness and visual design.
+- Add model performance metrics and confusion matrices.
+- Optimize inference speed and memory consumption.
+
+---
+
+## 👨‍💻 Project Information
+
+**Project Name:** Nationality and Emotion Detector
+
+**Domain:** Machine Learning / Deep Learning / Computer Vision
+
+**Programming Language:** Python
+
+**Frameworks:** TensorFlow, Keras, OpenCV, Streamlit
+
+**Model Architecture:** MobileNetV2
+
+**Interface:** Streamlit Web Application
+
+**Project Type:** Educational Machine Learning Project
+
+---
 
 ## 👨‍💻 Author
 
@@ -255,5 +487,11 @@ GitHub: [VN-18](https://github.com/Vn18dev)
 
 ---
 
-**Disclaimer:** This project is intended for educational and experimental purposes only. Its predictions are not definitive assessments of a person's nationality, age, identity or emotional state.
+## 📜 Disclaimer
+
+This project is developed for educational and experimental purposes only.
+
+The application does not provide verified information about an individual's nationality, ethnicity, race, age, or actual emotional state. Its predictions are probabilistic and may be inaccurate.
+
+**Use responsibly. Never use these predictions to make decisions about individuals.**
 
