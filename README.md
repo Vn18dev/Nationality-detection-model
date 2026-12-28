@@ -495,3 +495,19 @@ The application does not provide verified information about an individual's nati
 
 **Use responsibly. Never use these predictions to make decisions about individuals.**
 
+## Run locally
+
+From this directory, install the app dependencies and launch Streamlit:
+
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+## Deploy on Streamlit Community Cloud
+
+Create an app from this repository and set its main file to `app.py`. Keep
+`requirements.txt` at the repository root so Cloud installs the pinned runtime
+dependencies. The trained model files are included in `models/`; no training or
+model download is needed at startup.
+
