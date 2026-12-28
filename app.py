@@ -4,14 +4,15 @@ Uses locally trained MobileNetV2 models and OpenCV Haar cascade face detection.
 Ready to deploy on Streamlit Community Cloud.
 """
 
+import hashlib
 import io
 
 import streamlit as st
 from PIL import Image
 import numpy as np
 
-from config import DISCLAIMER, MODEL_NOTICE, MEMORY_NOTE, GROUP_ROUTES
-from pipeline import analyze_image, load_image_from_bytes, get_missing_models
+from config import DISCLAIMER, MODEL_NOTICE, MEMORY_NOTE
+from pipeline import get_missing_models
 
 st.set_page_config(
     page_title="Nationality & Emotion Detector",
@@ -109,6 +110,7 @@ left_col, right_col = st.columns(2)
 
 if uploaded is not None:
     bytes_data = uploaded.getvalue()
+    image_signature = hashlib.sha256(bytes_data).hexdigest()
     try:
         image = Image.open(io.BytesIO(bytes_data)).convert("RGB")
         st.session_state.image_rgb = np.array(image)
@@ -124,13 +126,19 @@ if uploaded is not None:
 
             try:
                 st.session_state.results = _analyze(st.session_state.image_rgb)
+                st.session_state.result_signature = image_signature
             except FileNotFoundError as exc:
                 st.session_state.results = {"error": str(exc)}
+                st.session_state.result_signature = image_signature
 
     # Left column: image with face box.
     with left_col:
         st.subheader("Image")
-        res = st.session_state.results
+        res = (
+            st.session_state.results
+            if st.session_state.get("result_signature") == image_signature
+            else None
+        )
         if res is not None and res.get("image_with_box") is not None:
             st.image(
                 res["image_with_box"],
@@ -147,7 +155,11 @@ if uploaded is not None:
     # Right column: results.
     with right_col:
         st.subheader("Results")
-        res = st.session_state.results
+        res = (
+            st.session_state.results
+            if st.session_state.get("result_signature") == image_signature
+            else None
+        )
         if res is None:
             st.info("Upload a photo and click Analyse.")
         elif res.get("error"):

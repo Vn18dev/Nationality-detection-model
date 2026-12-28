@@ -506,8 +506,23 @@ streamlit run app.py
 
 ## Deploy on Streamlit Community Cloud
 
-Create an app from this repository and set its main file to `app.py`. Keep
-`requirements.txt` at the repository root so Cloud installs the pinned runtime
-dependencies. The trained model files are included in `models/`; no training or
-model download is needed at startup.
+1. Push the project to GitHub.
+2. Create an app in [Streamlit Community Cloud](https://share.streamlit.io/).
+3. Select this repository and the `main` branch.
+4. Set the main file path to `app.py`.
+5. Choose Python 3.11, then deploy.
+
+Cloud installs packages from `requirements.txt`. The trained emotion, age, and
+group models are already in `models/`; keep these files in the repository so
+the app can load them:
+
+```text
+models/emotion_mobilenetv2.h5
+models/age_mobilenetv2.h5
+models/group_mobilenetv2.h5
+```
+
+The upload limit is 10 MB, as configured in `.streamlit/config.toml`. After
+pushing dependency or configuration changes, reboot the app so Cloud installs
+the updated environment.
 
